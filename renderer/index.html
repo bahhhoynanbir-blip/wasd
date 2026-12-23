@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: file: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' data: blob:">
+<title>Denezo Client</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="snow"></canvas>
+<div id="shade"></div>
+
+<header id="top">
+  <div id="logo"><span class="gem"></span><b>denezo</b></div>
+  <div id="right">
+    <button id="acc" title="Hesap"><span class="who"><b id="accName">Giriş yap</b><small id="accBadge"></small></span><img id="accHead" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></button>
+    <div id="winbtns"><button id="wmin">–</button><button id="wmax">▢</button><button id="wclose">✕</button></div>
+  </div>
+</header>
+
+<main>
+  <section id="page-play" class="page on">
+    <div id="herocard">
+      <canvas id="heroArt"></canvas>
+      <div id="heroFade"></div>
+      <div id="verChip"><span class="vi"></span><b>Denezo Client</b><i id="verChipV">1.21.11</i></div>
+      <div id="stage">
+        <canvas id="skin"></canvas>
+        <div id="tag"><b id="tagName">Misafir</b><span>Sen</span></div>
+        <div id="dragHint">Karakteri fareyle çevir</div>
+      </div>
+      <div id="hero">
+        <small id="heroHi">Hoş geldin</small>
+        <h1>Denezo Client <em id="heroVerBig">1.21.11</em></h1>
+        <div id="heroMeta"><b id="heroVer">Minecraft 1.21.11</b><span class="pill">Fabric</span><span id="heroState">Oynamaya hazır</span></div>
+        <div id="heroBtns">
+          <div class="split"><button id="heroPlay">OYNA</button><button id="heroMenu" title="Dünya veya sunucu seç">⌄</button></div>
+          <button id="heroMods" class="ghost">Modlar</button>
+          <button id="heroSkin" class="ghost">Skin</button>
+          <div class="half"><button id="heroFolder" class="ghost">Klasör</button><button id="heroConsole" class="ghost">Konsol</button></div>
+        </div>
+        <div id="pm" class="hidden"></div>
+      </div>
+    </div>
+    <div id="profCard" class="glass wide">
+      <div class="rowh"><b>Denezo Profil</b><span id="profDp" class="dp">0 D</span></div>
+      <div id="profName" class="profname"></div>
+      <div class="inl" id="profCodeRow"><input id="profCode" type="password" placeholder="Profil kodu" autocomplete="off" spellcheck="false"><button id="profGo" class="mini">Gir</button></div>
+      <div class="inl hidden" id="profAddRow"><input id="profAmt" type="number" min="1" placeholder="Eklenecek D Point"><button id="profAdd" class="mini">D Point ekle</button><button id="profOut" class="mini ghost">Kurucudan çık</button></div>
+      <p class="note">Oyunda saatte 400 D Point kazanırsın; mağazadan kozmetik alırsın. Bakiye oyunla paylaşılır.</p>
+    </div>
+    <div id="jbHead">Tekrar katıl</div>
+    <div id="jb"></div>
+  </section>
+
+  <section id="page-library" class="page">
+    <div class="pagehead"><h2>Kütüphane</h2><p id="libDesc"></p></div>
+    <div class="tabs2 libtabs"><button data-lt="mod" class="on">Modlar</button><button data-lt="resourcepack">Kaynak paketleri</button><button data-lt="shader">Shader paketleri</button></div>
+    <div class="lib">
+      <div class="libL glass">
+        <div class="searchbar">
+          <input id="libQ" placeholder="Mod ara (boş bırakırsan popüler olanlar)">
+          <select id="libSrc"><option value="all">Hepsi</option><option value="modrinth">Modrinth</option><option value="curseforge">CurseForge</option></select>
+          <button id="libGo">Ara</button>
+        </div>
+        <div id="libNote" class="note"></div>
+        <div id="libRes"></div>
+        <button id="libMore" class="ghost hidden">Daha fazla</button>
+      </div>
+      <div class="libR glass">
+        <div class="rowh"><b id="libInstTitle">Kurulu modlar</b><span><button id="libKey" class="mini ghost">🔑 Anahtar</button><button id="libAdd" class="mini ghost">.jar ekle</button><button id="libDir" class="mini ghost">Klasör</button></span></div>
+        <input id="instQ" class="instq" placeholder="Kurulu olanlarda ara…" autocomplete="off">
+        <div id="libInst"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-servers" class="page">
+    <div class="pagehead"><h2>Sunucular</h2><p>Adresini ve istersen giriş şifreni kaydet. Şifre bu bilgisayarda şifrelenir; oyuna girince giriş komutu otomatik gönderilir.</p></div>
+    <div class="glass wide">
+      <div class="rowh"><b>Arkadaşlar</b><button id="frAdd" class="mini">+ Arkadaş ekle</button></div>
+      <div id="frList"></div>
+      <div class="rowh" style="margin-top:12px"><b>Dünyamı arkadaşlarımla paylaş</b></div>
+      <ol class="note">
+        <li>Arkadaşınla aynı ağda ol: aynı Wi-Fi, ya da internet üzerinden Radmin VPN / ZeroTier / Hamachi gibi bir sanal ağ.</li>
+        <li>Oyunda dünyana gir → ESC → <b>LAN'a Aç</b>. Sohbette "Local game hosted on port XXXXX" yazar.</li>
+        <li>Aşağıya o portu yaz, çıkan adresi arkadaşına gönder. Arkadaşın <b>Çok Oyunculu → Sunucuya Doğrudan Bağlan</b> ile girer.</li>
+      </ol>
+      <div class="grid2"><label>LAN portu<input id="frPort" type="number" min="1" max="65535" placeholder="54321"></label><label>Kopyala<button class="mini" id="frCopy">Adresi kopyala</button></label></div>
+      <div id="frAddrs" class="note"></div>
+    </div>
+    <div class="glass wide"><div class="rowh"><b>Kayıtlı sunucular</b><button id="srvAdd" class="mini">+ Sunucu ekle</button></div><div id="srvList"></div></div>
+    <div class="glass wide">
+      <div class="rowh"><b>Otomatik yeniden bağlan</b></div>
+      <label class="chk"><input type="checkbox" id="arOn"> Sunucudan düşersem veya atılırsam kendiliğinden tekrar gir</label>
+      <div class="grid2"><label>Bekleme (sn)<input type="number" id="arDelay" min="2" max="60"></label><label>En fazla deneme<input type="number" id="arMax" min="1" max="50"></label></div>
+      <p class="note">Bu özellik DenezoEsp modu ile çalışır. Mod kurulu değilse yeniden bağlanma ve otomatik giriş yapılmaz. Kendi isteğinle çıkınca tekrar girmez.</p>
+    </div>
+  </section>
+
+  <section id="page-keys" class="page">
+    <div class="pagehead"><h2>Tuş Atamaları</h2><p>Oyunu açmadan tuşları değiştir. Bir satıra tıkla, sonra yeni tuşa bas. Esc iptal, Delete atamayı kaldırır.</p></div>
+    <div class="glass wide"><div class="rowh"><b id="keysTitle">Tuşlar</b><button id="keysReset" class="mini ghost">Varsayılana dön</button></div><div id="keysList"></div></div>
+  </section>
+
+  <section id="page-perf" class="page">
+    <div class="pagehead"><h2>Performans</h2><p>FPS'i artıran her şey tek yerde. Not: hiçbir başlatıcı belirli bir FPS değerini garanti edemez; sonuç ekran kartına, işlemciye ve dünyaya bağlıdır. Burası elinden gelen en iyi ayarı yapar.</p></div>
+    <div class="setgrid">
+      <div class="glass">
+        <div class="rowh"><b>Hazır ayar</b></div>
+        <div class="inl"><button class="ghost" data-preset="standard">Standart</button><button class="ghost" data-preset="balanced">Dengeli</button><button data-preset="max">Maksimum FPS</button></div>
+        <p class="note" id="presetNote"></p>
+        <label>Java bellek yönetimi (JVM)
+          <select id="jvmProfile"><option value="default">Varsayılan</option><option value="g1">G1 ayarlı (önerilen)</option><option value="zgc">ZGC (az takılma, çok RAM)</option></select></label>
+        <label class="chk"><input type="checkbox" id="tuneOn"> Oyun ayarlarını (options.txt) benim yerime ayarla</label>
+        <label>Çizim mesafesi: <b id="rdV"></b><input type="range" id="rd" min="2" max="32"></label>
+        <label>Simülasyon mesafesi: <b id="sdV"></b><input type="range" id="sd" min="5" max="32"></label>
+        <label>FPS sınırı: <b id="mfV"></b><input type="range" id="mf" min="30" max="260" step="10"></label>
+        <label class="chk"><input type="checkbox" id="vsync"> Dikey senkron (VSync)</label>
+        <label class="chk"><input type="checkbox" id="calm"> Launcher animasyonlarını kapat <small>(sadece launcher'ın kendi hareketleri; oyun FPS'ini etkilemez, zayıf PC'de arayüzü hafifletir)</small></label>
+        <label class="chk"><input type="checkbox" id="autoRam"> RAM'i otomatik ayarla <small>(mod sayısına göre; bilgisayar belleğinin yarısını ve 12 GB'ı geçmez. Kapalıyken yukarıdaki kaydırıcı geçerli)</small></label>
+        <label class="chk"><input type="checkbox" id="keepQ"> Grafik kalitesini koru <small>(açıkken gölge, parçacık, çizim mesafesi, AO gibi görüntü ayarlarına dokunulmaz; sadece FPS sınırı/VSync ve mod hız ayarları)</small></label>
+        <label class="chk"><input type="checkbox" id="boostMods"> FPS paketi: Lithium, FerriteCore, ModernFix, C2ME, ScalableLux, Noisium, More Culling, Entity Culling, ImmediatelyFast, Dynamic FPS, Krypton… otomatik kurulsun <small>(her mod paketine uygulanır)</small></label>
+        <label class="chk"><input type="checkbox" id="autoFast"> Mod ayarlarını en hıza al, oyunu kasan ayarları kendisi kapatsın <small>(Sodium en hızlı; hızlı grafik, AO, gölge, parçacık kapalı)</small></label>
+        <label class="chk"><input type="checkbox" id="lowD"> Düşük detay (gölge, parçacık, mipmap kapalı)</label>
+        <label class="chk"><input type="checkbox" id="hiPri"> Oyuna yüksek işlemci önceliği ver</label>
+      </div>
+      <div class="glass">
+        <div class="rowh"><b>Disk bakımı</b><button class="mini" id="mtScan">Tara</button></div>
+        <div id="mtList" class="note">Launcher'ın kapladığı yeri görmek için Tara'ya bas.</div>
+        <div class="modalrow"><button id="mtClean" class="hidden">Günlükleri ve çökme raporlarını temizle</button></div>
+      </div>
+      <div class="glass">
+        <div class="rowh"><b>.minecraft'tan içe aktar</b><button class="mini" id="impScan">Bul</button></div>
+        <div id="impList" class="note">Normal Minecraft'taki ayarlarını, sunucularını ve paketlerini buraya kopyalar. Var olan dosyaların üstüne yazmaz.</div>
+        <div class="modalrow"><button id="impGo" class="hidden">Seçilenleri içe aktar</button></div>
+      </div>
+      <div class="glass">
+        <div class="rowh"><b>Ekran kartı</b></div>
+        <label>Oyun hangi ekran kartını kullansın?
+          <select id="gpuPref"><option value="0">Windows karar versin</option><option value="1">Güç tasarrufu (tümleşik)</option><option value="2">Yüksek performans (ayrı ekran kartı)</option></select></label>
+        <p class="note" id="gpuList">Algılanıyor...</p>
+        <div class="rowh"><b>FPS modları</b></div>
+        <div id="perfMods"></div>
+        <div class="rowh"><b>Mod doktoru</b></div>
+        <label class="chk"><input type="checkbox" id="autoFix"> Birbiriyle uyuşmayan modları oyun açılırken otomatik düzelt</label>
+        <div class="inl"><button id="doctorRun">Şimdi kontrol et ve düzelt</button></div>
+        <div id="doctorOut" class="note"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-settings" class="page">
+    <div class="pagehead"><h2>Ayarlar</h2></div>
+    <div class="setgrid">
+      <div class="glass">
+        <div class="rowh"><b>Oyun</b></div>
+        <label>Bellek (RAM): <b id="ramV"></b><input type="range" id="ram" min="1024" max="16384" step="512"></label>
+        <label>Java yolu (boşsa otomatik)<span class="inl"><input id="javaP" placeholder="Otomatik indirilir"><button id="javaPick" class="mini ghost">Seç</button></span></label>
+        <label class="chk"><input type="checkbox" id="closeL"> Oyun açılınca launcher'ı küçült</label>
+        <div class="rowh"><b>Modlar</b></div>
+        <div id="modToggles"></div>
+        <label class="chk"><input type="checkbox" id="bundledOn"> DenezoEsp modunu kur <small id="bundledNote"></small></label>
+      </div>
+      <div class="glass">
+        <div class="rowh"><b>Hesap ve anahtarlar</b></div>
+        <label>Azure Client ID (Microsoft girişi için)<input id="clientId" placeholder="00000000-0000-0000-0000-000000000000"></label>
+        <details><summary>Client ID nasıl alınır?</summary>
+          <ol class="steps"><li>portal.azure.com adresinde <b>Microsoft Entra ID &gt; Uygulama kayıtları &gt; Yeni kayıt</b>.</li>
+          <li>Hesap türü: <b>Herhangi bir kuruluş dizinindeki hesaplar ve kişisel Microsoft hesapları</b>.</li>
+          <li><b>Kimlik doğrulama</b> sayfasında <b>Genel istemci akışlarına izin ver</b> seçeneğini <b>Evet</b> yap.</li>
+          <li>Genel bakıştaki <b>Uygulama (istemci) kimliği</b>ni buraya yapıştır.</li>
+          <li>Mojang yeni uygulamaları elle onaylar; onay gelmeden giriş "Invalid app registration" hatası verebilir. Başvuru: aka.ms/mce-reviewappid</li></ol>
+        </details>
+        <label>CurseForge API anahtarı (isteğe bağlı)<input id="cfKey" type="password" placeholder="console.curseforge.com"></label>
+        <div class="rowh"><b>Görünüm</b></div>
+        <div class="inl"><button id="bgPick" class="ghost">Arka plan resmi seç</button><button id="bgClear" class="ghost">Kaldır</button></div>
+        <p id="secNote" class="note"></p>
+        <div class="inl"><button id="openMods" class="ghost">Mod klasörü</button><button id="openLogs" class="ghost">Kayıtlar</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav id="nav">
+  <button data-page="play" class="on"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Oyna</span></button>
+  <button data-page="library"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>Kütüphane</span></button>
+  <button data-page="servers"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Sunucular</span></button>
+  <button data-page="keys"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Tuşlar</span></button>
+  <button data-page="perf"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Performans</span></button>
+  <button data-page="settings"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Ayarlar</span></button>
+</nav>
+<footer id="foot" class="hidden"><span>DENEZO CLIENT</span><span id="footV"></span><span class="sig">Denezo tarafından yapılmıştır</span></footer>
+
+<div id="overlay" class="hidden"><div class="box glass"><h3 id="ovTitle">Hazırlanıyor</h3><div class="bar"><i id="ovBar"></i></div><p id="ovText"></p><button id="ovHide" class="ghost">Gizle</button></div></div>
+<div id="modal" class="hidden"><div class="box glass" id="modalBox"></div></div>
+<div id="console" class="hidden"><div class="rowh"><b>Oyun konsolu</b><span><button id="conClear" class="mini ghost">Temizle</button><button id="conClose" class="mini">Kapat</button></span></div><pre id="conOut"></pre></div>
+<div id="toast"></div>
+<script src="vendor/skinview3d.bundle.js"></script>
+<script src="assets/title_hair.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

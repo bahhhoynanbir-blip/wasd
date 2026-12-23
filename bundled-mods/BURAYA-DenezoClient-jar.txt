@@ -1,0 +1,2 @@
+Client modu (Denezo Client) bu klasore GitHub derlemesi sirasinda OTOMATIK konur (mod/ klasorunden derlenir).
+Elle bir sey yapman gerekmez. Elle koymak istersen DenezoClient-*.jar dosyasini buraya at.
