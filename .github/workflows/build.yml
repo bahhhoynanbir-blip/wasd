@@ -1,0 +1,41 @@
+name: Build launcher
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      # 1) Client modunu (mod/ klasörü) derle, jar'ı launcher'ın içine göm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+      - name: Client modunu derle
+        working-directory: mod
+        run: gradle build --no-daemon
+      - name: Jar'ı launcher'a göm
+        run: |
+          mkdir -p bundled-mods
+          JAR=$(ls mod/build/libs/DenezoClient-*.jar | grep -v -e '-sources' -e '-dev' | head -1)
+          echo "Gömülen jar: $JAR"
+          cp "$JAR" bundled-mods/
+
+      # 2) Launcher'ı derle
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm test
+      - run: npx electron-builder --win --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DenezoClient
+          path: |
+            dist/*.exe
